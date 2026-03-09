@@ -29,3 +29,14 @@ Hardcoding secrets in Git repositories is a leading cause of data breaches. Once
 
 ### The Persistence of Git History
 Deleting a secret from the current version of a file does **not** remove it from the repository. Git stores the entire history of changes. To truly remove a secret, the entire Git history must be rewritten using tools like `git filter-repo` or BFG Repo-Cleaner, and the secret must be immediately rotated (changed).
+
+## Best Practices for Environment Variables
+
+Environment variable files (e.g., `.env`) are used to configure local environments without hardcoding secrets in the application. To keep these safe:
+
+1.  **Always use `.gitignore`:** Ensure `.env` and similar local configuration files are explicitly listed in your `.gitignore` file.
+2.  **Provide a template:** Create a `.env.example` file with the keys but **no actual values**. This allows other developers to know which variables they need to set locally.
+3.  **Use a Secrets Manager:** For production environments, use services like AWS Secrets Manager, HashiCorp Vault, or GitHub Secrets instead of environment files.
+4.  **Rotate Secrets Regularly:** Periodically change your API keys and passwords to limit the impact of a potential leak.
+5.  **Scan for Leaks:** Use tools like `git-leaks` or `trufflehog` to scan your repository for any accidentally committed secrets.
+6.  **Fail Fast:** Ensure your application fails to start if essential environment variables are missing, preventing silent configuration errors.
